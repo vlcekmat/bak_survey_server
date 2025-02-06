@@ -1,0 +1,58 @@
+package cz.cvut.fit.tjv.vlcekm15.survey.api;
+
+import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Answer.*;
+import cz.cvut.fit.tjv.vlcekm15.survey.business.AnswerService;
+import cz.cvut.fit.tjv.vlcekm15.survey.business.QuestionService;
+import cz.cvut.fit.tjv.vlcekm15.survey.business.RespondentService;
+import cz.cvut.fit.tjv.vlcekm15.survey.domain.Answer;
+import cz.cvut.fit.tjv.vlcekm15.survey.domain.Question;
+import cz.cvut.fit.tjv.vlcekm15.survey.domain.Respondent;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.Collection;
+import java.util.Optional;
+
+@RestController
+@RequestMapping("/answer")
+public class AnswerController extends AbstractCrudController<Answer, AnswerDto, Long>{
+
+    private QuestionService questionService;
+    private RespondentService respondentService;
+    public AnswerController(AnswerService service, QuestionService questionService, RespondentService respondentService) {
+        super(service);
+
+        this.questionService = questionService;
+        this.respondentService = respondentService;
+
+        fromDtoConverter = new AnswerFromDtoConverter(service);
+        toDtoConverter = new AnswerToDtoConverter();
+        toDtoConverterCollection = new AnswerToDtoConverterCollection();
+        fromDtoConverterCollection = new AnswerFromDtoConverterCollection(service);
+    }
+
+    @GetMapping("/respondent")
+    public Collection<AnswerDto> readAllRespondent(
+            @RequestParam Optional<String> idRespondent
+    ) {
+        if (idRespondent.isPresent()){
+            return toDtoConverterCollection.apply(((AnswerService)service).getAnswersByRespondentId(idRespondent.get()));
+        }
+        else {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid request");
+        }
+    }
+
+    @PostMapping
+    public AnswerDto create(@RequestBody AnswerDto e) {
+        Respondent respondent = respondentService.readById(e.getRespondent_id()).get();
+        Question question = questionService.readById(e.getQuestion_id()).get();
+        respondent.addFilled(question);
+        respondentService.update(respondent);
+
+        return toDtoConverter.apply(service.create(fromDtoConverter.apply(e)));
+    }
+
+}

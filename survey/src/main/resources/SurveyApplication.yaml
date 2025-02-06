@@ -1,0 +1,26 @@
+openapi: 3.0.3
+info:
+  title: Survey Application API
+  version: 1.0.0
+servers:
+  - url: 'http://localhost:8080'
+paths:
+  /admin:
+    get:
+      description: read all admins
+      responses:
+        200:
+          description: 'Success'
+components:
+  schemas:
+    AdminInfo:
+      type: object
+      properties:
+        oAuthName:
+          type: string
+        username:
+          type: string
+        owner:
+          type: boolean
+        active:
+          type: boolean
