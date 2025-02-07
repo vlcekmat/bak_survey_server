@@ -1,11 +1,13 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.domain;
 
+import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import java.util.HashSet;
 import java.util.Set;
 
+@Entity
 public class Survey implements DomainEntity<Long> {
 
     public Survey(Long id_survey, String name){
@@ -23,6 +25,14 @@ public class Survey implements DomainEntity<Long> {
 
     @OneToMany
     private final Set<Question> questions = new HashSet<>();
+
+    public Survey() {
+
+    }
+
+    public Long getId_survey() {
+        return id_survey;
+    }
 
     public Boolean isClosed(){
         return closed;
@@ -54,6 +64,14 @@ public class Survey implements DomainEntity<Long> {
 
     public void setClosed(Boolean closed) {
         this.closed = closed;
+    }
+
+    public Set<Question> getQuestions() {
+        return questions;
+    }
+
+    public void addQuestion(Question question){
+        questions.add(question);
     }
 
     @Override
