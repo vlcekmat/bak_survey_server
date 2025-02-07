@@ -1,8 +1,6 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.api;
 
-import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Survey.SurveyDto;
-import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Survey.SurveyFromDtoConverter;
-import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Survey.SurveyToDtoConverter;
+import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Survey.*;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.QuestionService;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.SurveyService;
 import cz.cvut.fit.tjv.vlcekm15.survey.domain.Survey;
@@ -20,5 +18,7 @@ public class SurveyController extends AbstractCrudController<Survey, SurveyDto, 
 
         fromDtoConverter = new SurveyFromDtoConverter(this.questionService);
         toDtoConverter = new SurveyToDtoConverter();
+        toDtoConverterCollection = new SurveyToDtoConverterCollection();
+        fromDtoConverterCollection = new SurveyFromDtoConverterCollection(this.questionService);
     }
 }
