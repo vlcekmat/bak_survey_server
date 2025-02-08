@@ -87,4 +87,8 @@ public class QuestionService extends AbstractCrudService<Question, Long>{
                 throw new EntityStateException(entity);
         }
     }
+
+    public Collection<Question> getQuestionsBySurveyId(Long survey_id){
+        return ((QuestionRepository)repository).findAllBySurvey(survey_id);
+    }
 }
