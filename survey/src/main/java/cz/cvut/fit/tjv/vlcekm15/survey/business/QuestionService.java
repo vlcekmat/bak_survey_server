@@ -27,10 +27,10 @@ public class QuestionService extends AbstractCrudService<Question, Long>{
     public Question create(Question entity) throws EntityStateException{
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         var creator = adminRepository.findByOauth(authentication.getName());
-        if (creator.isEmpty()){
+        /*if (creator.isEmpty()){
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You do not have permission to do this");
         }
-        else {
+        else {*/ // UNCOMMENT
             creator.forEach(a -> {
                 if (!a.isActive()){
                     throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You do not have permission to do this");
@@ -43,7 +43,7 @@ public class QuestionService extends AbstractCrudService<Question, Long>{
                 }
             }
             return repository.save(entity);
-        }
+        /*}*/ // UNCOMMENT
 
     }
 
