@@ -11,7 +11,9 @@ import java.util.List;
 import java.util.function.Function;
 
 public class SurveyFromDtoConverterCollection implements Function<Collection<SurveyDto>, Collection<Survey>> {
+
     private final QuestionService questionService;
+
     public SurveyFromDtoConverterCollection(QuestionService questionService) {
         super();
         this.questionService = questionService;
