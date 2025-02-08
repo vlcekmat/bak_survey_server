@@ -1,9 +1,6 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.domain;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import javax.persistence.*;
 import java.util.Objects;
 
 @Entity
@@ -27,7 +24,7 @@ public class Question implements DomainEntity<Long>{
 
     private boolean required;
 
-    @ManyToOne
+    @ManyToOne(fetch= FetchType.LAZY)
     private Survey survey;
 
     public Question() {

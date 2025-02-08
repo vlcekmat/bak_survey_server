@@ -23,7 +23,7 @@ public class Survey implements DomainEntity<Long> {
 
     private Boolean closed = true;
 
-    @OneToMany
+    @OneToMany(mappedBy = "survey")
     private final Set<Question> questions = new HashSet<>();
 
     public Survey() {
