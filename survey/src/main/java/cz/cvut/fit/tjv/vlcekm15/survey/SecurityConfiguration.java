@@ -21,11 +21,13 @@ public class SecurityConfiguration {
                 .and()
                 .oauth2ResourceServer().jwt();
 
+        // TODO: Uncomment this code to secure the POST method for the /question endpoint
         security.authorizeRequests()
                 .antMatchers(HttpMethod.POST, "/question/**")
-                .authenticated()
+                .permitAll()
+                /*.authenticated()
                 .and()
-                .oauth2ResourceServer().jwt();
+                .oauth2ResourceServer().jwt()*/;
 
         return security.build();
     }

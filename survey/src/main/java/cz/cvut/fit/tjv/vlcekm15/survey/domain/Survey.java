@@ -1,0 +1,86 @@
+package cz.cvut.fit.tjv.vlcekm15.survey.domain;
+
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.OneToMany;
+import java.util.HashSet;
+import java.util.Set;
+
+@Entity
+public class Survey implements DomainEntity<Long> {
+
+    public Survey(Long id_survey, String name){
+        this.id_survey = id_survey;
+        this.name = name;
+    }
+
+    @Id
+    @GeneratedValue
+    private Long id_survey;
+
+    private String name;
+
+    private Boolean closed = true;
+
+    @OneToMany(mappedBy = "survey")
+    private final Set<Question> questions = new HashSet<>();
+
+    public Survey() {
+
+    }
+
+    public Long getId_survey() {
+        return id_survey;
+    }
+
+    public Boolean isClosed(){
+        return closed;
+    }
+
+    public Boolean isOpen(){
+        return !closed;
+    }
+
+    public void close(){
+        closed = true;
+    }
+
+    public void open(){
+        closed = false;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Boolean getClosed() {
+        return closed;
+    }
+
+    public void setClosed(Boolean closed) {
+        this.closed = closed;
+    }
+
+    public Set<Question> getQuestions() {
+        return questions;
+    }
+
+    public void addQuestion(Question question){
+        questions.add(question);
+    }
+
+    @Override
+    public Long getId() {
+        return id_survey;
+    }
+
+    @Override
+    public void setId(Long newId) {
+        this.id_survey = newId;
+    }
+}

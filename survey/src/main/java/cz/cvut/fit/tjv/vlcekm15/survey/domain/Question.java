@@ -1,18 +1,17 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.domain;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
+import javax.persistence.*;
 import java.util.Objects;
 
 @Entity
 public class Question implements DomainEntity<Long>{
 
-    public Question (Long id_question, String text, int value_multiplier, boolean required){
+    public Question (Long id_question, String text, int value_multiplier, boolean required, Survey survey) {
         this.id_question = id_question;
         this.text = Objects.requireNonNull(text);
         this.value_multiplier = value_multiplier;
         this.required = required;
+        this.survey = survey;
     }
 
     @Id
@@ -25,8 +24,19 @@ public class Question implements DomainEntity<Long>{
 
     private boolean required;
 
+    @ManyToOne(fetch= FetchType.LAZY)
+    private Survey survey;
+
     public Question() {
 
+    }
+
+    public Survey getSurvey() {
+        return survey;
+    }
+
+    public void setSurvey(Survey survey) {
+        this.survey = survey;
     }
 
     public Long getId_question() {
