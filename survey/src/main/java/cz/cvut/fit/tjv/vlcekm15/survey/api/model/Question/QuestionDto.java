@@ -2,19 +2,26 @@ package cz.cvut.fit.tjv.vlcekm15.survey.api.model.Question;
 
 public class QuestionDto {
 
-    public QuestionDto(Long id_question, String text, int value_multiplier, boolean required, Long survey_id) {
+    public QuestionDto(Long id_question, String text, float value_multiplier, boolean required, Long survey_id, String questionType, String axis) {
         this.id_question = id_question;
         this.text = text;
         this.value_multiplier = value_multiplier;
         this.required = required;
         this.survey_id = survey_id;
+        this.questionType = questionType;
+        this.axis = axis;
+    }
+
+    public QuestionDto() {
     }
 
     private Long id_question;
     private String text;
-    private int value_multiplier;
+    private float value_multiplier;
     private boolean required;
     private Long survey_id;
+    private String questionType;
+    private String axis;
 
     public Long getId_question() {
         return id_question;
@@ -32,11 +39,11 @@ public class QuestionDto {
         this.text = text;
     }
 
-    public int getValue_multiplier() {
+    public float getValue_multiplier() {
         return value_multiplier;
     }
 
-    public void setValue_multiplier(int value_multiplier) {
+    public void setValue_multiplier(float value_multiplier) {
         this.value_multiplier = value_multiplier;
     }
 
@@ -54,5 +61,21 @@ public class QuestionDto {
 
     public void setSurvey_id(Long survey_id) {
         this.survey_id = survey_id;
+    }
+
+    public String getQuestionType() {
+        return questionType;
+    }
+
+    public void setQuestionType(String questionType) {
+        this.questionType = questionType;
+    }
+
+    public String getAxis() {
+        return axis;
+    }
+
+    public void setAxis(String axis) {
+        this.axis = axis;
     }
 }
