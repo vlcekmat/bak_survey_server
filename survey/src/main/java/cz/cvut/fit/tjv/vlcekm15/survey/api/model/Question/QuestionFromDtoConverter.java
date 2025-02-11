@@ -1,10 +1,10 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.api.model.Question;
 
 import cz.cvut.fit.tjv.vlcekm15.survey.business.SurveyService;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Question;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Survey;
+import cz.cvut.fit.tjv.vlcekm15.survey.domain.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
 
@@ -22,10 +22,26 @@ public class QuestionFromDtoConverter implements Function<QuestionDto, Question>
         Optional<Survey> survey = surveyService.readById(questionDto.getSurvey_id());
 
         if (survey.isPresent()){
-            Question question = new Question();
+            Question question;
+
+            switch (questionDto.getQuestionType()) {
+                case "OpenText":
+                    question = new QuestionOpenText();
+                    break;
+                case "MultipleChoice":
+                    question = new QuestionMultipleChoice();
+                    QuestionMultipleChoice mcQuestion = (QuestionMultipleChoice) question;
+                    mcQuestion.setAxis(
+                            Objects.equals(questionDto.getAxis(), "x") ? Axis.X : Axis.Y
+                    );
+                    mcQuestion.setValueMultiplier(questionDto.getValue_multiplier());
+                    break;
+                default:
+                    throw new ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST, "Invalid question type");
+            }
+
             question.setId_question(questionDto.getId_question());
             question.setText(questionDto.getText());
-            question.setValue_multiplier(questionDto.getValue_multiplier());
             question.setRequired(questionDto.isRequired());
             question.setSurvey(survey.get());
             return question;

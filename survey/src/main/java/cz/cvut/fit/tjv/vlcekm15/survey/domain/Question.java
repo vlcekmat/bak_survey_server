@@ -4,12 +4,12 @@ import javax.persistence.*;
 import java.util.Objects;
 
 @Entity
-public class Question implements DomainEntity<Long>{
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+public abstract class Question implements DomainEntity<Long>{
 
-    public Question (Long id_question, String text, int value_multiplier, boolean required, Survey survey) {
+    public Question (Long id_question, String text, boolean required, Survey survey) {
         this.id_question = id_question;
         this.text = Objects.requireNonNull(text);
-        this.value_multiplier = value_multiplier;
         this.required = required;
         this.survey = survey;
     }
@@ -19,8 +19,6 @@ public class Question implements DomainEntity<Long>{
     private Long id_question;
 
     private String text;
-
-    private int value_multiplier;
 
     private boolean required;
 
@@ -55,14 +53,6 @@ public class Question implements DomainEntity<Long>{
         this.text = text;
     }
 
-    public int getValue_multiplier() {
-        return value_multiplier;
-    }
-
-    public void setValue_multiplier(int value_multiplier) {
-        this.value_multiplier = value_multiplier;
-    }
-
     public boolean isRequired() {
         return required;
     }
@@ -80,7 +70,6 @@ public class Question implements DomainEntity<Long>{
         setId_question(newId);
     }
 
-
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
@@ -93,4 +82,9 @@ public class Question implements DomainEntity<Long>{
     public int hashCode() {
         return getId_question().hashCode();
     }
+
+    public String getQuestionType() {
+        return "Question";
+    }
+
 }
