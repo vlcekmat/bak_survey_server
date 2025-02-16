@@ -1,5 +1,4 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.dao.jpa;
-import cz.cvut.fit.tjv.vlcekm15.survey.dao.QuestionRepository;
 import cz.cvut.fit.tjv.vlcekm15.survey.domain.Answer;
 import cz.cvut.fit.tjv.vlcekm15.survey.domain.Question;
 import cz.cvut.fit.tjv.vlcekm15.survey.domain.Respondent;
@@ -8,7 +7,6 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.test.context.junit4.SpringRunner;
 
@@ -38,8 +36,8 @@ public class AnswerJpaRepositoryTest {
         String respondentId = "test_respondent";
         Respondent respondent = new Respondent();
         respondent.setId(respondentId);
-        respondent.setFirst_name("Petr");
-        respondent.setLast_name("Kobliha");
+        respondent.setLogin_code("Petr");
+        respondent.setPassword_code("Kobliha");
         respondentJpaRepository.save(respondent);
 
         Question qa = new Question();
