@@ -15,6 +15,8 @@ public class RespondentToDtoConverter implements Function<Respondent, Respondent
         return new RespondentDto(
                 respondent.getId_respondent(),
                 respondent.getLogin_code(),
-                respondent.getPassword_code());
+                respondent.getPassword_code(),
+                respondent.getSurvey().getId_survey()
+        );
     }
 }

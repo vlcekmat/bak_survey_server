@@ -32,7 +32,7 @@ public class QuestionFromDtoConverter implements Function<QuestionDto, Question>
                     question = new QuestionMultipleChoice();
                     QuestionMultipleChoice mcQuestion = (QuestionMultipleChoice) question;
                     mcQuestion.setAxis(
-                            Objects.equals(questionDto.getAxis(), "x") ? Axis.X : Axis.Y
+                            Objects.equals(questionDto.getAxis().toLowerCase(), "x") ? Axis.X : Axis.Y
                     );
                     mcQuestion.setValueMultiplier(questionDto.getValue_multiplier());
                     break;

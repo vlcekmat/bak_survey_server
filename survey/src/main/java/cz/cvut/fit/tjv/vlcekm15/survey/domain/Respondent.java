@@ -7,10 +7,11 @@ import java.util.Set;
 @Entity
 public class Respondent implements DomainEntity<String>{
 
-    public Respondent(String id_respondent, String login_code, String password_code){
+    public Respondent(String id_respondent, String login_code, String password_code, Survey survey){
         this.login_code = login_code;
         this.password_code = password_code;
         this.id_respondent = id_respondent;
+        this.survey = survey;
     }
     @Id
     private String id_respondent;
@@ -19,13 +20,15 @@ public class Respondent implements DomainEntity<String>{
 
     private String password_code;
 
+    @ManyToOne(fetch= FetchType.LAZY)
+    private Survey survey;
+
     @ManyToMany
     private final Set<Question> filled = new HashSet<>();
 
     public Respondent() {
 
     }
-
 
     public String getId_respondent() {
         return id_respondent;
@@ -39,16 +42,24 @@ public class Respondent implements DomainEntity<String>{
         return login_code;
     }
 
-    public void setLogin_code(String first_name) {
-        this.login_code = first_name;
+    public void setLogin_code(String login_code) {
+        this.login_code = login_code;
     }
 
     public String getPassword_code() {
         return password_code;
     }
 
-    public void setPassword_code(String last_name) {
-        this.password_code = last_name;
+    public void setPassword_code(String password_code) {
+        this.password_code = password_code;
+    }
+
+    public Survey getSurvey() {
+        return survey;
+    }
+
+    public void setSurvey(Survey survey) {
+        this.survey = survey;
     }
 
     @Override
