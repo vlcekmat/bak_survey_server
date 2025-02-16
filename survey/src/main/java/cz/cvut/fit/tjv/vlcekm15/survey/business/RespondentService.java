@@ -35,7 +35,7 @@ public class RespondentService extends AbstractCrudService<Respondent, String>{
     }
 
     @Override
-    @PreAuthorize("authentication.name == #entity.id_respondent")
+    // @PreAuthorize("authentication.name == #entity.id_respondent")
     public Respondent create(Respondent entity) throws EntityStateException{
 
         if (entity.getId() != null){

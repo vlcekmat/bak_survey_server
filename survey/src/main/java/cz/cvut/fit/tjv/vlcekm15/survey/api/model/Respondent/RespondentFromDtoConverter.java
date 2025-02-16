@@ -12,8 +12,8 @@ public class RespondentFromDtoConverter implements Function<RespondentDto, Respo
     @Override
     public Respondent apply(RespondentDto respondentDto) {
         Respondent newRespondent = new Respondent(respondentDto.getId_respondent(),
-                respondentDto.getFirst_name(),
-                respondentDto.getLast_name());
+                respondentDto.getLogin_code(),
+                respondentDto.getPassword_code());
         newRespondent.setId_respondent(respondentDto.getId_respondent());
         return newRespondent;
     }
