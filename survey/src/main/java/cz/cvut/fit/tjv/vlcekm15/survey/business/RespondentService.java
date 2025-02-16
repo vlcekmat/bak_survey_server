@@ -61,6 +61,13 @@ public class RespondentService extends AbstractCrudService<Respondent, String>{
         }
     }
 
+    public Collection<Respondent> readAllBySurvey(Long survey_id){
+        if (survey_id == null){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Survey id is null");
+        }
+        return ((RespondentRepository) repository).findAllBySurvey(survey_id);
+    }
+
     public Collection<Respondent> createGeneratedGroup(int numberOfRespondents, Survey survey){
         Collection<Respondent> respondents = new HashSet<>();
         ArrayList<AccessPair> accessPairs = generateAccessPairs(numberOfRespondents, survey.getName().substring(0, 3));
