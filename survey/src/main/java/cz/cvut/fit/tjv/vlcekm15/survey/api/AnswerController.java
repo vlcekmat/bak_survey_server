@@ -52,7 +52,12 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
         respondent.addFilled(question);
         respondentService.update(respondent);
 
-        return toDtoConverter.apply(service.create(fromDtoConverter.apply(e)));
+        try {
+            return toDtoConverter.apply(service.create(fromDtoConverter.apply(e)));
+        }
+        catch (ClassCastException ex){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Wrong question type");
+        }
     }
 
 }
