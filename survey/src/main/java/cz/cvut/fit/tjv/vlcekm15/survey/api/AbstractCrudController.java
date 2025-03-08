@@ -2,7 +2,9 @@ package cz.cvut.fit.tjv.vlcekm15.survey.api;
 
 import cz.cvut.fit.tjv.vlcekm15.survey.business.AbstractCrudService;
 import cz.cvut.fit.tjv.vlcekm15.survey.domain.DomainEntity;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Collection;
 import java.util.HashSet;
@@ -24,7 +26,12 @@ public abstract class AbstractCrudController<E extends DomainEntity<ID>, D, ID>{
 
     @PostMapping
     public D create(@RequestBody D e) {
-        return toDtoConverter.apply(service.create(fromDtoConverter.apply(e)));
+        try {
+            return toDtoConverter.apply(service.create(fromDtoConverter.apply(e)));
+        }
+        catch (ClassCastException ex) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Wrong request type");
+        }
     }
 
     @GetMapping
