@@ -12,7 +12,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedList;
 import java.util.Optional;
 
 @RestController
@@ -58,6 +60,17 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
         catch (ClassCastException ex){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Wrong question type");
         }
+    }
+
+    @PostMapping("/batch")
+    public Collection<AnswerDto> batchCreate(@RequestBody Collection<AnswerDto> dtos) {
+        Collection<AnswerDto> answerDtos = new LinkedList<>();
+
+        for (AnswerDto dto : dtos) {
+            answerDtos.add(create(dto));
+        }
+
+        return answerDtos;
     }
 
 }
