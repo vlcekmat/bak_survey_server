@@ -49,6 +49,11 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
     public AnswerDto create(@RequestBody AnswerDto e) {
         Respondent respondent = respondentService.readById(e.getRespondent_id()).get();
         Question question = questionService.readById(e.getQuestion_id()).get();
+
+        if (respondentService.respondentAlreadyFilled(respondent.getId(), question.getId())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Respondent already filled this question");
+        }
+
         respondent.addFilled(question);
         respondentService.update(respondent);
 

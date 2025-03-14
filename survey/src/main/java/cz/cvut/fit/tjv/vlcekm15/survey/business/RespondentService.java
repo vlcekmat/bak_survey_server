@@ -61,6 +61,10 @@ public class RespondentService extends AbstractCrudService<Respondent, String>{
         }
     }
 
+    public Boolean respondentAlreadyFilled(String id, Long question_id){
+        return !((RespondentRepository) repository).findAllByFilledQuestion(id, question_id).isEmpty();
+    }
+
     public Collection<Respondent> readAllBySurvey(Long survey_id){
         if (survey_id == null){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Survey id is null");
