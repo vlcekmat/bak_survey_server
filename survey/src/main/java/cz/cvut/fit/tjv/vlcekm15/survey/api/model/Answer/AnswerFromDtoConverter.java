@@ -33,7 +33,7 @@ public class AnswerFromDtoConverter implements Function<AnswerDto, Answer> {
         }
         else {
 
-            switch (answerDto.getQuestionType()) {
+            switch (question.get().getQuestionType()) {
                 case "OpenText" -> {
                     return new AnswerText(
                             answerDto.getId_answer(),

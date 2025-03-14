@@ -4,9 +4,11 @@ import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Answer.*;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.AnswerService;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.QuestionService;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.RespondentService;
+import cz.cvut.fit.tjv.vlcekm15.survey.business.SurveyService;
 import cz.cvut.fit.tjv.vlcekm15.survey.domain.Answer;
 import cz.cvut.fit.tjv.vlcekm15.survey.domain.Question;
 import cz.cvut.fit.tjv.vlcekm15.survey.domain.Respondent;
+import cz.cvut.fit.tjv.vlcekm15.survey.domain.Survey;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpStatusCodeException;
@@ -21,9 +23,10 @@ import java.util.Optional;
 @RequestMapping("/answer")
 public class AnswerController extends AbstractCrudController<Answer, AnswerDto, Long>{
 
+    private final SurveyService surveyService;
     private QuestionService questionService;
     private RespondentService respondentService;
-    public AnswerController(AnswerService service, QuestionService questionService, RespondentService respondentService) {
+    public AnswerController(AnswerService service, QuestionService questionService, RespondentService respondentService, SurveyService surveyService) {
         super(service);
 
         this.questionService = questionService;
@@ -33,6 +36,7 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
         toDtoConverter = new AnswerToDtoConverter();
         toDtoConverterCollection = new AnswerToDtoConverterCollection();
         fromDtoConverterCollection = new AnswerFromDtoConverterCollection(service);
+        this.surveyService = surveyService;
     }
 
     @GetMapping("/respondent")
@@ -52,6 +56,11 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
         Respondent respondent = respondentService.readById(e.getRespondent_id()).get();
         Question question = questionService.readById(e.getQuestion_id()).get();
 
+        Survey survey = question.getSurvey();
+        if (survey.isClosed()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "This survey is currently closed");
+        }
+
         if (respondentService.respondentAlreadyFilled(respondent.getId(), question.getId())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Respondent already filled this question");
         }
@@ -60,7 +69,8 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
         respondentService.update(respondent);
 
         try {
-            return toDtoConverter.apply(service.create(fromDtoConverter.apply(e)));
+            AnswerDto dtoToReturn = toDtoConverter.apply(service.create(fromDtoConverter.apply(e)));
+            return dtoToReturn;
         }
         catch (ClassCastException ex){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Wrong question type");
