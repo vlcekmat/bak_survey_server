@@ -61,6 +61,15 @@ public class Answer implements DomainEntity<Long> {
         return id_answer;
     }
 
+    /*
+    When an answer is being removed from the database,
+    this method also removes the record in the respondent
+    */
+    @PreRemove
+    private void removeFilledRelation(){
+        respondent.removeFilled(question);
+    }
+
     @Override
     public void setId(Long newId) {
         setId_answer(newId);

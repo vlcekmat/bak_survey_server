@@ -19,6 +19,10 @@ public class SurveyFromDtoConverter implements Function<SurveyDto, Survey> {
     public Survey apply(SurveyDto surveyDto) {
         Survey newSurvey = new Survey(surveyDto.getId_survey(), surveyDto.getName());
         newSurvey.setClosed(surveyDto.getClosed());
+
+        if (surveyDto.getQuestions() == null)
+            return newSurvey;
+
         for (Long questionId : surveyDto.getQuestions()) {
             Optional<Question> questionOption = questionService.readById(questionId);
 
