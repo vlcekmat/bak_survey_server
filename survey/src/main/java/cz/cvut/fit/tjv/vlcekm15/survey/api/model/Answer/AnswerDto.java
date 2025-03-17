@@ -4,6 +4,7 @@ public class AnswerDto {
     public AnswerDto(Long id_answer, Long question_id, String respondent_id, float answer_float, String answer_text) {
         this.id_answer = id_answer;
         this.answer_float = answer_float;
+        this.answer_text = answer_text;
         this.question_id = question_id;
         this.respondent_id = respondent_id;
     }
