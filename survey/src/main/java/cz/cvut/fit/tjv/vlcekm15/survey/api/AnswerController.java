@@ -16,10 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.LinkedList;
-import java.util.Optional;
+import java.util.*;
 
 @RestController
 @RequestMapping("/answer")
@@ -57,6 +54,10 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
     public AnswerDto create(@RequestBody AnswerDto e) {
         Respondent respondent = respondentService.readById(e.getRespondent_id()).get();
         Question question = questionService.readById(e.getQuestion_id()).get();
+
+        if (!Objects.equals(respondent.getSurvey().getId_survey(), question.getSurvey().getId_survey())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Respondent and question are not from the same survey");
+        }
 
         Survey survey = question.getSurvey();
 
