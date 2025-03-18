@@ -1,6 +1,7 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.api;
 
 import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Answer.*;
+import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Compass.CompassDto;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.AnswerService;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.QuestionService;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.RespondentService;
@@ -10,6 +11,7 @@ import cz.cvut.fit.tjv.vlcekm15.survey.domain.Question;
 import cz.cvut.fit.tjv.vlcekm15.survey.domain.Respondent;
 import cz.cvut.fit.tjv.vlcekm15.survey.domain.Survey;
 import org.springframework.http.HttpStatus;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.server.ResponseStatusException;

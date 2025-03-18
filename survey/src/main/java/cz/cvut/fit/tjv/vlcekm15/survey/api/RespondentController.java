@@ -1,10 +1,13 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.api;
 
+import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Compass.AnswerPointDto;
+import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Compass.CompassDto;
 import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Respondent.*;
+import cz.cvut.fit.tjv.vlcekm15.survey.business.AnswerService;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.RespondentService;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.SurveyService;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Respondent;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Survey;
+import cz.cvut.fit.tjv.vlcekm15.survey.domain.*;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -15,10 +18,11 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/respondent")
 public class RespondentController extends AbstractCrudController<Respondent, RespondentDto, String>{
+    private final AnswerService answerService;
     RespondentService service;
     SurveyService surveyService;
 
-    public RespondentController(RespondentService service, SurveyService surveyService) {
+    public RespondentController(RespondentService service, SurveyService surveyService, AnswerService answerService) {
         super(service);
         this.service = service;
         this.surveyService = surveyService;
@@ -26,6 +30,7 @@ public class RespondentController extends AbstractCrudController<Respondent, Res
         toDtoConverter = new RespondentToDtoConverter();
         toDtoConverterCollection = new RespondentToDtoConverterCollection();
         fromDtoConverterCollection = new RespondentFromDtoConverterCollection(surveyService);
+        this.answerService = answerService;
     }
 
     @PostMapping("/survey")
@@ -56,6 +61,83 @@ public class RespondentController extends AbstractCrudController<Respondent, Res
         return toDtoConverterCollection.apply(
                 service.readAllBySurvey(idSurvey)
         );
+    }
+
+    @GetMapping("/survey/{survey_id}/compass")
+    public CompassDto readSurveyCompass(@PathVariable Long survey_id) {
+        CompassDto dto = new CompassDto();
+
+        // First check if the survey exists
+        Optional<Survey> surveyOptional = surveyService.readById(survey_id);
+        if (surveyOptional.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Survey not found");
+        }
+        Survey survey = surveyOptional.get();
+
+        // Check if the survey is closed
+        if (!survey.isClosed()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "This survey is currently opened and cannot be evaluated");
+        }
+
+        // Count respondents filled
+        int respondentsFilled = service.countUniqueRespondentsFilledSurvey(survey_id);
+        dto.setNum_of_answers(respondentsFilled);
+
+        // Count respondents
+        int respondentsTotal = service.countAllBySurveyId(survey_id);
+        dto.setNum_of_respondents(respondentsTotal);
+
+        // Create point representations
+        Collection<Respondent> respondents = service.readAllBySurvey(survey_id);
+        for (Respondent respondent : respondents) {
+            AnswerPointDto point = new AnswerPointDto();
+
+            // Sum all answers' values multiplied by the question multipliers
+            // Only MultipleChoice questions are considered
+            Collection<Answer> answers = answerService.getAnswersByRespondentId(respondent.getId_respondent());
+
+            // Skip respondents with no answers
+            if (answers.isEmpty()) {
+                continue;
+            }
+
+            float xAccumulator = 0;
+            float yAccumulator = 0;
+            for (Answer answer : answers) {
+                Question question = answer.getQuestion();
+                if (question.getClass().getSimpleName().equals("QuestionMultipleChoice")) {
+                    QuestionMultipleChoice questionMultipleChoice = (QuestionMultipleChoice) question;
+                    AnswerFloat answerFloat = (AnswerFloat) answer;
+
+                    xAccumulator +=
+                             questionMultipleChoice.getAxis().equals(Axis.X)
+                                     ? questionMultipleChoice.getValueMultiplier() * answerFloat.getAnswer_float()
+                                     : 0;
+                    yAccumulator +=
+                            questionMultipleChoice.getAxis().equals(Axis.Y)
+                                    ? questionMultipleChoice.getValueMultiplier() * answerFloat.getAnswer_float()
+                                    : 0;
+                }
+            }
+
+            point.setX(xAccumulator);
+            point.setY(yAccumulator);
+
+            // TODO: decide color based on gender
+            point.setColor("red");
+
+            if (dto.getAnswer_points() == null) {
+                dto.setAnswer_points(new HashSet<>());
+            }
+            dto.getAnswer_points().add(point);
+        }
+
+        // Create average point representation
+
+        // Count cohesion
+
+
+        return dto;
     }
 }
 
