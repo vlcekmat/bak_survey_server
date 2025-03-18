@@ -1,6 +1,7 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.api;
 
 import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Answer.*;
+import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Compass.CompassDto;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.AnswerService;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.QuestionService;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.RespondentService;
@@ -86,6 +87,34 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
         }
 
         return answerDtos;
+    }
+
+    @GetMapping("/survey/{survey_id}/compass")
+    public CompassDto readSurveyCompass(@PathVariable Long survey_id) {
+        CompassDto dto = new CompassDto();
+
+        // First check if the survey exists
+        Optional<Survey> surveyOptional = surveyService.readById(survey_id);
+        if (surveyOptional.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Survey not found");
+        }
+        Survey survey = surveyOptional.get();
+
+        // Check if the survey is closed
+        if (!survey.isClosed()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "This survey is currently opened and cannot be evaluated");
+        }
+
+        // Count answers
+
+        // Count respondents
+
+        // Calculate points
+
+        // Count cohesion
+
+
+        return dto;
     }
 
 }
