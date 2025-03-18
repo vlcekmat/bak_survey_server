@@ -133,9 +133,29 @@ public class RespondentController extends AbstractCrudController<Respondent, Res
         }
 
         // Create average point representation
+        AnswerPointDto averagePoint = new AnswerPointDto();
+        for (AnswerPointDto point : dto.getAnswer_points()) {
+            averagePoint.setX(averagePoint.getX() + point.getX());
+            averagePoint.setY(averagePoint.getY() + point.getY());
+        }
+        averagePoint.setX(averagePoint.getX() / dto.getAnswer_points().size());
+        averagePoint.setY(averagePoint.getY() / dto.getAnswer_points().size());
+        dto.setAverage_point(averagePoint);
+        // TODO: make this customizable
+        averagePoint.setColor("green");
 
         // Count cohesion
+        float cohesion = 0;
 
+        for (AnswerPointDto point : dto.getAnswer_points()) {
+            cohesion += (float) Math.sqrt(
+                    Math.pow(point.getX() - averagePoint.getX(), 2) +
+                    Math.pow(point.getY() - averagePoint.getY(), 2)
+            );
+        }
+
+        cohesion = cohesion / dto.getAnswer_points().size();
+        dto.setCohesion(cohesion);
 
         return dto;
     }
