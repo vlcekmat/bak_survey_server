@@ -2,6 +2,8 @@ package cz.cvut.fit.tjv.vlcekm15.survey.domain;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.OneToMany;
+import java.util.Collection;
 
 @Entity
 public class QuestionMultipleChoice extends Question {
@@ -19,6 +21,10 @@ public class QuestionMultipleChoice extends Question {
 
     @Column(nullable = true)
     private float valueMultiplier;
+
+    @Column(nullable = true)
+    @OneToMany
+    private Collection<Choice> choices;
 
     @Override
     public String getQuestionType() {
