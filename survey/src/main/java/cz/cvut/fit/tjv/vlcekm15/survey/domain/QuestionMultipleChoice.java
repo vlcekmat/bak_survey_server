@@ -46,4 +46,12 @@ public class QuestionMultipleChoice extends Question {
     public void setValueMultiplier(float valueMultiplier) {
         this.valueMultiplier = valueMultiplier;
     }
+
+    public Collection<Choice> getChoices() {
+        return choices;
+    }
+
+    public void setChoices(Collection<Choice> choices) {
+        this.choices = choices;
+    }
 }
