@@ -90,34 +90,4 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
         return answerDtos;
     }
 
-    @GetMapping("/survey/{survey_id}/compass")
-    public CompassDto readSurveyCompass(@PathVariable Long survey_id) {
-        CompassDto dto = new CompassDto();
-
-        // First check if the survey exists
-        Optional<Survey> surveyOptional = surveyService.readById(survey_id);
-        if (surveyOptional.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Survey not found");
-        }
-        Survey survey = surveyOptional.get();
-
-        // Check if the survey is closed
-        if (!survey.isClosed()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "This survey is currently opened and cannot be evaluated");
-        }
-
-        // Count respondents filled
-        int respondentsFilled = respondentService.countUniqueRespondentsFilledSurvey(survey_id);
-
-        // Count respondents
-        int respondentsTotal = respondentService.countAllBySurveyId(survey_id);
-
-        // Calculate points
-
-        // Count cohesion
-
-
-        return dto;
-    }
-
 }
