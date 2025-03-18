@@ -59,6 +59,12 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
         Question question = questionService.readById(e.getQuestion_id()).get();
 
         Survey survey = question.getSurvey();
+
+        // Check access pair
+        // AccessPair = login code and password code that ensures the respondent responds for themselves
+
+
+
         if (survey.isClosed()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "This survey is currently closed");
         }
