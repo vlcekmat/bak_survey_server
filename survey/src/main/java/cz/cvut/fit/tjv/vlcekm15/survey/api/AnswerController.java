@@ -62,7 +62,9 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
 
         // Check access pair
         // AccessPair = login code and password code that ensures the respondent responds for themselves
-
+        if (!respondent.getLogin_code().equals(e.getLogin_code()) || !respondent.getPassword_code().equals(e.getPassword_code())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Invalid access pair");
+        }
 
 
         if (survey.isClosed()) {
