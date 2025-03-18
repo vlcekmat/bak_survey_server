@@ -13,7 +13,6 @@ public class AnswerDto {
     }
     
     private Long id_answer;
-    private String questionType;
     private float answer_float;
     private String answer_text;
     private Long question_id;
@@ -25,14 +24,6 @@ public class AnswerDto {
 
     public void setId_answer(Long id_answer) {
         this.id_answer = id_answer;
-    }
-
-    public String getQuestionType() {
-        return questionType;
-    }
-
-    public void setQuestionType(String questionType) {
-        this.questionType = questionType;
     }
 
     public float getAnswer_float() {

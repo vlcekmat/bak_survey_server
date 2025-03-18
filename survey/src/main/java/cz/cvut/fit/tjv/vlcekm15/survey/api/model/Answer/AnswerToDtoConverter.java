@@ -11,7 +11,6 @@ public class AnswerToDtoConverter implements Function<Answer, AnswerDto> {
         
         AnswerDto answerDto = new AnswerDto();
         answerDto.setId_answer(answer.getId_answer());
-        answerDto.setQuestionType(answer.getQuestion().getQuestionType());
         answerDto.setQuestion_id(answer.getQuestion().getId_question());
         answerDto.setRespondent_id(answer.getRespondent().getId_respondent());
 

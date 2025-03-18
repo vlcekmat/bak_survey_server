@@ -90,6 +90,14 @@ public class RespondentService extends AbstractCrudService<Respondent, String>{
         return respondents;
     }
 
+    public int countAllBySurveyId(Long survey_id){
+        return ((RespondentRepository) repository).countAllBySurveyId(survey_id);
+    }
+
+    public int countUniqueRespondentsFilledSurvey(Long survey_id){
+        return ((RespondentRepository) repository).countUniqueRespondentsFilledSurvey(survey_id);
+    }
+
     private ArrayList<AccessPair> generateAccessPairs(int num, String survey_string){
         ArrayList<AccessPair> pairs = new ArrayList<>();
         for (int i = 0; i < num; i++){

@@ -11,6 +11,7 @@ import cz.cvut.fit.tjv.vlcekm15.survey.domain.Question;
 import cz.cvut.fit.tjv.vlcekm15.survey.domain.Respondent;
 import cz.cvut.fit.tjv.vlcekm15.survey.domain.Survey;
 import org.springframework.http.HttpStatus;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.server.ResponseStatusException;
@@ -105,9 +106,11 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "This survey is currently opened and cannot be evaluated");
         }
 
-        // Count answers
+        // Count respondents filled
+        int respondentsFilled = respondentService.countUniqueRespondentsFilledSurvey(survey_id);
 
         // Count respondents
+        int respondentsTotal = respondentService.countAllBySurveyId(survey_id);
 
         // Calculate points
 
