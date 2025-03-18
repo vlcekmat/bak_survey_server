@@ -1,8 +1,10 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.api.model.Question;
 
+import java.util.Collection;
+
 public class QuestionDto {
 
-    public QuestionDto(Long id_question, String text, float value_multiplier, boolean required, Long survey_id, String questionType, String axis) {
+    public QuestionDto(Long id_question, String text, float value_multiplier, boolean required, Long survey_id, String questionType, String axis, Collection<Float> choices) {
         this.id_question = id_question;
         this.text = text;
         this.value_multiplier = value_multiplier;
@@ -10,6 +12,7 @@ public class QuestionDto {
         this.survey_id = survey_id;
         this.questionType = questionType;
         this.axis = axis;
+        this.choices = choices;
     }
 
     public QuestionDto() {
@@ -22,6 +25,7 @@ public class QuestionDto {
     private Long survey_id;
     private String questionType;
     private String axis;
+    private Collection<Float> choices;
 
     public Long getId_question() {
         return id_question;
@@ -77,5 +81,13 @@ public class QuestionDto {
 
     public void setAxis(String axis) {
         this.axis = axis;
+    }
+
+    public Collection<Float> getChoices() {
+        return choices;
+    }
+
+    public void setChoices(Collection<Float> choices) {
+        this.choices = choices;
     }
 }
