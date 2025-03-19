@@ -1,9 +1,11 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.domain;
 
 import javax.persistence.Column;
+import javax.persistence.ElementCollection;
 import javax.persistence.Entity;
 import javax.persistence.OneToMany;
 import java.util.Collection;
+import java.util.HashSet;
 
 @Entity
 public class QuestionMultipleChoice extends Question {
@@ -22,9 +24,8 @@ public class QuestionMultipleChoice extends Question {
     @Column(nullable = true)
     private float valueMultiplier;
 
-    @Column(nullable = true)
-    @OneToMany
-    private Collection<Choice> choices;
+    @ElementCollection
+    private Collection<Float> choices = new HashSet<>();
 
     @Override
     public String getQuestionType() {
@@ -47,11 +48,11 @@ public class QuestionMultipleChoice extends Question {
         this.valueMultiplier = valueMultiplier;
     }
 
-    public Collection<Choice> getChoices() {
+    public Collection<Float> getChoices() {
         return choices;
     }
 
-    public void setChoices(Collection<Choice> choices) {
+    public void setChoices(Collection<Float> choices) {
         this.choices = choices;
     }
 }
