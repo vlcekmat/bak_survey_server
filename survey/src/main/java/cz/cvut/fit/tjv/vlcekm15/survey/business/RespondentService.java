@@ -23,13 +23,17 @@ import java.util.*;
 public class RespondentService extends AbstractCrudService<Respondent, String>{
 
     private static final Logger log = LoggerFactory.getLogger(RespondentService.class);
+    private final SurveyService surveyService;
+    private final QuestionService questionService;
     private AdminRepository adminRepository;
     final String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
-    public RespondentService(RespondentRepository repository, AdminRepository adminRepository) {
+    public RespondentService(RespondentRepository repository, AdminRepository adminRepository, SurveyService surveyService, QuestionService questionService) {
 
         super(repository);
         this.adminRepository = adminRepository;
+        this.surveyService = surveyService;
+        this.questionService = questionService;
     }
 
     @Override
@@ -96,6 +100,18 @@ public class RespondentService extends AbstractCrudService<Respondent, String>{
 
     public int countUniqueRespondentsFilledSurvey(Long survey_id){
         return ((RespondentRepository) repository).countUniqueRespondentsFilledSurvey(survey_id);
+    }
+
+    public Boolean checkIfRespondentFinishedSurvey(String id){
+        Respondent respondent = this.readById(id).get();
+        Collection<Question> questions = questionService.getQuestionsBySurveyId(respondent.getSurvey().getId_survey());
+        for (Question question : questions){
+            if (!question.isRequired()) continue;
+            if (respondent.getFilled().stream().noneMatch(f -> f.getId_question().equals(question.getId_question()))){
+                return false;
+            }
+        }
+        return true;
     }
 
     private ArrayList<AccessPair> generateAccessPairs(int num, String survey_string){
