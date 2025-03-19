@@ -96,8 +96,21 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
     public Collection<AnswerDto> batchCreate(@RequestBody Collection<AnswerDto> dtos) {
         Collection<AnswerDto> answerDtos = new LinkedList<>();
 
+        LinkedList<Long> submittedAnswerIds = new LinkedList<>();
+
         for (AnswerDto dto : dtos) {
-            answerDtos.add(create(dto));
+            try {
+                AnswerDto submitted = create(dto);
+                answerDtos.add(submitted);
+
+                submittedAnswerIds.add(submitted.getId_answer());
+            }
+            catch (ResponseStatusException e){
+                // If error, rollback answers
+                for (Long id : submittedAnswerIds) {
+                    service.deleteById(id);
+                }
+            }
         }
 
         return answerDtos;
