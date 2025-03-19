@@ -19,6 +19,7 @@ public class QuestionToDtoConverter implements Function<Question, QuestionDto> {
         if (question.getQuestionType().equals("MultipleChoice")) {
             questionDto.setAxis(((QuestionMultipleChoice) question).getAxis().toString());
             questionDto.setValue_multiplier(((QuestionMultipleChoice) question).getValueMultiplier());
+            questionDto.setChoices(((QuestionMultipleChoice) question).getChoices());
         }
 
         return questionDto;

@@ -38,6 +38,7 @@ public class QuestionFromDtoConverter implements Function<QuestionDto, Question>
                             Objects.equals(questionDto.getAxis().toLowerCase(), "x") ? Axis.X : Axis.Y
                     );
                     mcQuestion.setValueMultiplier(questionDto.getValue_multiplier());
+                    mcQuestion.setChoices(questionDto.getChoices());
                 }
                 default -> throw new ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST, "Invalid question type");
             }

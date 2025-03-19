@@ -6,10 +6,7 @@ import cz.cvut.fit.tjv.vlcekm15.survey.business.AnswerService;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.QuestionService;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.RespondentService;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.SurveyService;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Answer;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Question;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Respondent;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Survey;
+import cz.cvut.fit.tjv.vlcekm15.survey.domain.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
@@ -54,6 +51,13 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
     public AnswerDto create(@RequestBody AnswerDto e) {
         Respondent respondent = respondentService.readById(e.getRespondent_id()).get();
         Question question = questionService.readById(e.getQuestion_id()).get();
+
+        if (question.getClass().getSimpleName().equals("QuestionMultipleChoice")) {
+            QuestionMultipleChoice mcQuestion = (QuestionMultipleChoice) question;
+            if (!mcQuestion.getChoices().contains(e.getAnswer_float())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid answer");
+            }
+        }
 
         if (!Objects.equals(respondent.getSurvey().getId_survey(), question.getSurvey().getId_survey())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Respondent and question are not from the same survey");
