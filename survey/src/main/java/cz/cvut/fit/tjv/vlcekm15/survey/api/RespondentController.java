@@ -63,6 +63,11 @@ public class RespondentController extends AbstractCrudController<Respondent, Res
         );
     }
 
+    @GetMapping("/{id}/finishedSurvey")
+    public Boolean checkIfRespondentFinishedSurvey(@PathVariable String id) {
+        return service.checkIfRespondentFinishedSurvey(id);
+    }
+
     @GetMapping("/survey/{survey_id}/compass")
     public CompassDto readSurveyCompass(@PathVariable Long survey_id) {
         CompassDto dto = new CompassDto();

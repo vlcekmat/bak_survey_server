@@ -79,6 +79,10 @@ public class Respondent implements DomainEntity<String>{
         filled.remove(question);
     }
 
+    public Set<Question> getFilled(){
+        return filled;
+    }
+
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
