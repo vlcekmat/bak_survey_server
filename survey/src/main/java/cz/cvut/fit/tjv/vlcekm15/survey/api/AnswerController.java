@@ -49,8 +49,15 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
 
     @PostMapping
     public AnswerDto create(@RequestBody AnswerDto e) {
-        Respondent respondent = respondentService.readById(e.getRespondent_id()).get();
-        Question question = questionService.readById(e.getQuestion_id()).get();
+        Optional<Respondent> respondentOptional = respondentService.readById(e.getRespondent_id());
+        Optional<Question> questionOptional = questionService.readById(e.getQuestion_id());
+
+        if (respondentOptional.isEmpty() || questionOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Respondent or question does not exist");
+        }
+
+        Respondent respondent = respondentOptional.get();
+        Question question = questionOptional.get();
 
         if (question.getClass().getSimpleName().equals("QuestionMultipleChoice")) {
             QuestionMultipleChoice mcQuestion = (QuestionMultipleChoice) question;
@@ -98,18 +105,23 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
 
         LinkedList<Long> submittedAnswerIds = new LinkedList<>();
 
-        for (AnswerDto dto : dtos) {
-            try {
+        try{
+            for (AnswerDto dto : dtos) {
                 AnswerDto submitted = create(dto);
                 answerDtos.add(submitted);
 
                 submittedAnswerIds.add(submitted.getId_answer());
             }
-            catch (ResponseStatusException e){
-                // If error, rollback answers
-                for (Long id : submittedAnswerIds) {
-                    service.deleteById(id);
-                }
+        }
+        catch (ResponseStatusException e){
+            // If error, rollback answers
+            for (Long id : submittedAnswerIds) {
+                service.deleteById(id);
+            }
+
+            if (e.getStatus() == HttpStatus.BAD_REQUEST || e.getStatus() == HttpStatus.FORBIDDEN) {
+                answerDtos.clear();
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getReason());
             }
         }
 
