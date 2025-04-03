@@ -33,6 +33,8 @@ public class SecurityConfiguration {
                 /*.authenticated()
                 .and()
                 .oauth2ResourceServer().jwt()*/;
+                security.authorizeRequests().antMatchers(HttpMethod.PUT, "/question/**").permitAll();
+        security.authorizeRequests().antMatchers(HttpMethod.DELETE, "/question/**").permitAll();
 
         return security.build();
     }

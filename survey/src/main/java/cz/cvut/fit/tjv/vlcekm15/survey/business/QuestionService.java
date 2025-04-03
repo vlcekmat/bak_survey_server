@@ -55,37 +55,37 @@ public class QuestionService extends AbstractCrudService<Question, Long>{
     public void deleteById(Long question_id) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         var deleter = adminRepository.findByOauth(authentication.getName());
-        if (deleter.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You do not have permission to do this");
-        }
-        else {
-            deleter.forEach(a -> {
+        //if (deleter.isEmpty()){
+            //throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You do not have permission to do this");
+        //}
+        //else {
+            /*deleter.forEach(a -> {
                 if (!a.isActive()){
                     throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You do not have permission to do this");
                 }
-            });
+            });*/
             repository.deleteById(question_id);
-        }
+        //}
     }
 
     @Override
     public Question update (Question entity) throws EntityStateException{
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         var editor = adminRepository.findByOauth(authentication.getName());
-        if (editor.isEmpty()){
+        /*if (editor.isEmpty()){
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You do not have permission to do this");
-        }
-        else {
-            editor.forEach(a -> {
+        }*/
+        //else {
+            /*editor.forEach(a -> {
                 if (!a.isActive()){
                     throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You do not have permission to do this");
                 }
-            });
+            });*/
             if (repository.existsById(entity.getId()))
                 return repository.save(entity);
             else
                 throw new EntityStateException(entity);
-        }
+        //}
     }
 
     public Collection<Question> getQuestionsBySurveyId(Long survey_id){
