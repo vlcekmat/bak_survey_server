@@ -23,6 +23,7 @@ public class Survey implements DomainEntity<Long> {
 
     private Boolean closed = true;
 
+    // TODO: Make it a list, we need to know the order of questions
     @OneToMany(mappedBy = "survey")
     private final Set<Question> questions = new HashSet<>();
 
