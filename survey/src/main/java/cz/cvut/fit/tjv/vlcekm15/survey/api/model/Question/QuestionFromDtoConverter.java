@@ -47,6 +47,7 @@ public class QuestionFromDtoConverter implements Function<QuestionDto, Question>
             question.setText(questionDto.getText());
             question.setRequired(questionDto.isRequired());
             question.setSurvey(survey.get());
+            question.setQuestionOrder(questionDto.getQuestionOrder());
             return question;
         }
         else {

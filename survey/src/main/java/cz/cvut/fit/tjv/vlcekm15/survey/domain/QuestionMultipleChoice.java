@@ -10,8 +10,8 @@ import java.util.HashSet;
 @Entity
 public class QuestionMultipleChoice extends Question {
 
-    public QuestionMultipleChoice(Long id_question, String text, boolean required, Survey survey, Axis axis, float valueMultiplier) {
-        super(id_question, text, required, survey);
+    public QuestionMultipleChoice(Long id_question, String text, boolean required, Survey survey, Axis axis, float valueMultiplier, int questionOrder) {
+        super(id_question, text, required, survey, questionOrder);
         this.axis = axis;
         this.valueMultiplier = valueMultiplier;
     }

@@ -4,7 +4,7 @@ import java.util.Collection;
 
 public class QuestionDto {
 
-    public QuestionDto(Long id_question, String text, float value_multiplier, boolean required, Long survey_id, String questionType, String axis, Collection<Float> choices) {
+    public QuestionDto(Long id_question, String text, float value_multiplier, boolean required, Long survey_id, String questionType, String axis, Collection<Float> choices, int questionOrder) {
         this.id_question = id_question;
         this.text = text;
         this.value_multiplier = value_multiplier;
@@ -13,6 +13,7 @@ public class QuestionDto {
         this.questionType = questionType;
         this.axis = axis;
         this.choices = choices;
+        this.questionOrder = questionOrder;
     }
 
     public QuestionDto() {
@@ -26,6 +27,7 @@ public class QuestionDto {
     private String questionType;
     private String axis;
     private Collection<Float> choices;
+    private int questionOrder;
 
     public Long getId_question() {
         return id_question;
@@ -85,6 +87,14 @@ public class QuestionDto {
 
     public Collection<Float> getChoices() {
         return choices;
+    }
+
+    public int getQuestionOrder() {
+        return questionOrder;
+    }
+
+    public void setQuestionOrder(int questionOrder) {
+        this.questionOrder = questionOrder;
     }
 
     public void setChoices(Collection<Float> choices) {
