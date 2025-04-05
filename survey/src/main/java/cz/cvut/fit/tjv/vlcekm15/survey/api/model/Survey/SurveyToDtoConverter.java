@@ -17,6 +17,7 @@ public class SurveyToDtoConverter implements Function<Survey, SurveyDto> {
                 survey.getId_survey(),
                 survey.getName(),
                 survey.getClosed(),
-                survey.getQuestions().stream().map(Question::getId_question).toList());
+                survey.getQuestions().stream().map(Question::getId_question).toList(),
+                survey.getIntroText());
     }
 }

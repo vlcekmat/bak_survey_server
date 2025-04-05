@@ -4,17 +4,19 @@ import java.util.List;
 import java.util.Set;
 
 public class SurveyDto {
-    public SurveyDto(Long id_survey, String name, Boolean closed, List<Long> questions) {
+    public SurveyDto(Long id_survey, String name, Boolean closed, List<Long> questions, String introText) {
         this.id_survey = id_survey;
         this.name = name;
         this.closed = closed;
         this.questions = questions;
+        this.introText = introText;
     }
 
     private Long id_survey;
     private String name;
     private Boolean closed;
     private List<Long> questions;
+    private String introText;
 
     public Long getId_survey() {
         return id_survey;
@@ -46,5 +48,13 @@ public class SurveyDto {
 
     public void setQuestions(List<Long> questions) {
         this.questions = questions;
+    }
+
+    public String getIntroText() {
+        return introText;
+    }
+
+    public void setIntroText(String introText) {
+        this.introText = introText;
     }
 }

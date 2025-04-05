@@ -1,18 +1,16 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.domain;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
+import javax.persistence.*;
 import java.util.HashSet;
 import java.util.Set;
 
 @Entity
 public class Survey implements DomainEntity<Long> {
 
-    public Survey(Long id_survey, String name){
+    public Survey(Long id_survey, String name, String introText) {
         this.id_survey = id_survey;
         this.name = name;
+        this.IntroText = introText;
     }
 
     @Id
@@ -22,6 +20,9 @@ public class Survey implements DomainEntity<Long> {
     private String name;
 
     private Boolean closed = true;
+
+    @Column(nullable = true)
+    private String IntroText;
 
     // TODO: Make it a list, we need to know the order of questions
     @OneToMany(mappedBy = "survey")
@@ -61,6 +62,14 @@ public class Survey implements DomainEntity<Long> {
 
     public Boolean getClosed() {
         return closed;
+    }
+
+    public String getIntroText() {
+        return IntroText;
+    }
+
+    public void setIntroText(String introText) {
+        this.IntroText = introText;
     }
 
     public void setClosed(Boolean closed) {
