@@ -14,6 +14,7 @@ public class QuestionToDtoConverter implements Function<Question, QuestionDto> {
         questionDto.setRequired(question.isRequired());
         questionDto.setSurvey_id(question.getSurvey().getId_survey());
         questionDto.setQuestionType(question.getQuestionType());
+        questionDto.setQuestionOrder(question.getQuestionOrder());
 
         // Assign specific fields from subclasses
         if (question.getQuestionType().equals("MultipleChoice")) {

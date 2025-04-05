@@ -7,11 +7,12 @@ import java.util.Objects;
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public abstract class Question implements DomainEntity<Long>{
 
-    public Question (Long id_question, String text, boolean required, Survey survey) {
+    public Question (Long id_question, String text, boolean required, Survey survey, int questionOrder) {
         this.id_question = id_question;
         this.text = Objects.requireNonNull(text);
         this.required = required;
         this.survey = survey;
+        this.questionOrder = questionOrder;
     }
 
     @Id
@@ -21,6 +22,8 @@ public abstract class Question implements DomainEntity<Long>{
     private String text;
 
     private boolean required;
+
+    private int questionOrder;
 
     @ManyToOne(fetch= FetchType.LAZY)
     private Survey survey;
@@ -59,6 +62,14 @@ public abstract class Question implements DomainEntity<Long>{
 
     public void setRequired(boolean required) {
         this.required = required;
+    }
+
+    public int getQuestionOrder() {
+        return questionOrder;
+    }
+
+    public void setQuestionOrder(int questionOrder) {
+        this.questionOrder = questionOrder;
     }
 
     public Long getId() {
