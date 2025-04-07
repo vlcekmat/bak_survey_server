@@ -112,6 +112,17 @@ public class RespondentService extends AbstractCrudService<Respondent, String>{
         return true;
     }
 
+    public Optional<Respondent> readOneByLoginCodeAndSurveyid(String login_code, Long survey_id){
+        if (login_code == null || survey_id == null){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Login code or survey id is null");
+        }
+        Respondent respondent = ((RespondentRepository) repository).findOneByLoginCodeAndSurveyId(login_code, survey_id);
+        if (respondent == null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Respondent not found");
+        }
+        return Optional.of(respondent);
+    }
+
     private ArrayList<AccessPair> generateAccessPairs(int num, String survey_string){
         ArrayList<AccessPair> pairs = new ArrayList<>();
         for (int i = 0; i < num; i++){

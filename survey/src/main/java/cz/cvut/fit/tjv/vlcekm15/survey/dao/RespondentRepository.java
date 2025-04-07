@@ -20,4 +20,7 @@ public interface RespondentRepository extends CrudRepository<Respondent, String>
 
     @Query(value = "SELECT COUNT(DISTINCT r.id_respondent) FROM Survey s JOIN Question q ON s.id_survey = q.survey.id_survey JOIN Answer a ON q.id_question = a.question.id_question JOIN Respondent r ON a.respondent.id_respondent = r.id_respondent WHERE s.id_survey = :survey_id")
     int countUniqueRespondentsFilledSurvey(@Param("survey_id") Long survey_id);
+
+    @Query(value = "SELECT r FROM Respondent r WHERE r.login_code = :login_code AND r.survey.id_survey = :survey_id")
+    Respondent findOneByLoginCodeAndSurveyId(String login_code, Long survey_id);
 }

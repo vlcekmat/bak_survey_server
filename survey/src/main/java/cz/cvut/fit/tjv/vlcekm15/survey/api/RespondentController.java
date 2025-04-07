@@ -68,6 +68,18 @@ public class RespondentController extends AbstractCrudController<Respondent, Res
         return service.checkIfRespondentFinishedSurvey(id);
     }
 
+    @GetMapping("/survey/{survey_id}/{login_code}")
+    public RespondentDto readByLoginCodeAndSurveyId(
+            @PathVariable String login_code,
+            @PathVariable Long survey_id
+    ) {
+        Optional<Respondent> respondent = service.readOneByLoginCodeAndSurveyid(login_code, survey_id);
+        if (respondent.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Respondent not found");
+        }
+        return toDtoConverter.apply(respondent.get());
+    }
+
     @GetMapping("/survey/{survey_id}/compass")
     public CompassDto readSurveyCompass(@PathVariable Long survey_id) {
         CompassDto dto = new CompassDto();
