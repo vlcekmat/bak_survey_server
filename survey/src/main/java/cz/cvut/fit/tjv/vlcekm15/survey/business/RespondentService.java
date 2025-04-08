@@ -76,7 +76,7 @@ public class RespondentService extends AbstractCrudService<Respondent, String>{
 
     public Collection<Respondent> createGeneratedGroup(int numberOfRespondents, Survey survey){
         Collection<Respondent> respondents = new HashSet<>();
-        ArrayList<AccessPair> accessPairs = generateAccessPairs(numberOfRespondents, survey.getName().substring(0, 3));
+        ArrayList<AccessPair> accessPairs = generateAccessPairs(numberOfRespondents, createLoginCodeFromName(survey.getName()));
         for (int i = 0; i < numberOfRespondents; i++){
             Respondent respondent = new Respondent();
             respondent.setSurvey(survey);
@@ -90,6 +90,26 @@ public class RespondentService extends AbstractCrudService<Respondent, String>{
         }
 
         return respondents;
+    }
+
+    private String createLoginCodeFromName(String name){
+
+        StringBuilder loginCode = new StringBuilder();
+        for (char c : name.toCharArray()){
+            if (loginCode.length() >= 3) break;
+            if (Character.isLetter(c)){
+                loginCode.append(c);
+            }
+        }
+
+        while (loginCode.length() < 3){
+            // If the name is too short, add random characters
+            Random random = new Random();
+            int index = random.nextInt(characters.length());
+            loginCode.append(characters.charAt(index));
+        }
+
+        return loginCode.toString();
     }
 
     public int countAllBySurveyId(Long survey_id){
