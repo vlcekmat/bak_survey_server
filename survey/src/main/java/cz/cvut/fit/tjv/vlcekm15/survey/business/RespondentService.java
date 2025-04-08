@@ -2,10 +2,7 @@ package cz.cvut.fit.tjv.vlcekm15.survey.business;
 
 import cz.cvut.fit.tjv.vlcekm15.survey.dao.AdminRepository;
 import cz.cvut.fit.tjv.vlcekm15.survey.dao.RespondentRepository;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.AccessPair;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Question;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Respondent;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Survey;
+import cz.cvut.fit.tjv.vlcekm15.survey.domain.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -20,18 +17,17 @@ import java.util.*;
 @Service
 public class RespondentService extends AbstractCrudService<Respondent, String>{
 
-    private static final Logger log = LoggerFactory.getLogger(RespondentService.class);
-    private final SurveyService surveyService;
     private final QuestionService questionService;
     private AdminRepository adminRepository;
+    private AnswerService answerService;
     final String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
-    public RespondentService(RespondentRepository repository, AdminRepository adminRepository, SurveyService surveyService, QuestionService questionService) {
+    public RespondentService(RespondentRepository repository, AdminRepository adminRepository, QuestionService questionService, AnswerService answerService) {
 
         super(repository);
         this.adminRepository = adminRepository;
-        this.surveyService = surveyService;
         this.questionService = questionService;
+        this.answerService = answerService;
     }
 
     @Override
@@ -61,6 +57,16 @@ public class RespondentService extends AbstractCrudService<Respondent, String>{
             });
             return repository.findAll();
         }
+    }
+
+    @Override
+    public void deleteById(String id) {
+        // First delete all answers of the respondent
+        Collection<Answer> answers = answerService.getAnswersByRespondentId(id);
+        for (Answer answer : answers){
+            answerService.deleteById(answer.getId_answer());
+        }
+        super.deleteById(id);
     }
 
     public Boolean respondentAlreadyFilled(String id, Long question_id){

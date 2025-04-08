@@ -28,10 +28,10 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
         this.questionService = questionService;
         this.respondentService = respondentService;
 
-        fromDtoConverter = new AnswerFromDtoConverter(service);
+        fromDtoConverter = new AnswerFromDtoConverter(service, respondentService);
         toDtoConverter = new AnswerToDtoConverter();
         toDtoConverterCollection = new AnswerToDtoConverterCollection();
-        fromDtoConverterCollection = new AnswerFromDtoConverterCollection(service);
+        fromDtoConverterCollection = new AnswerFromDtoConverterCollection(service, respondentService);
         this.surveyService = surveyService;
     }
 

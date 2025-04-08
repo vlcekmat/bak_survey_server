@@ -14,11 +14,9 @@ import java.util.Optional;
 public class AnswerService extends AbstractCrudService<Answer, Long>{
 
     private final QuestionService questionService;
-    private final RespondentService respondentService;
-    protected AnswerService(AnswerRepository repository, QuestionService questionService, RespondentService respondentService) {
+    protected AnswerService(AnswerRepository repository, QuestionService questionService) {
         super(repository);
         this.questionService = questionService;
-        this.respondentService = respondentService;
     }
 
     public Optional<Question> getQuestionById(Long id){
@@ -29,7 +27,4 @@ public class AnswerService extends AbstractCrudService<Answer, Long>{
         return ((AnswerRepository)repository).findAllByRespondent(respondent_id);
     }
 
-    public Optional<Respondent> getRespondentById(String id){
-        return respondentService.readById(id);
-    }
 }
