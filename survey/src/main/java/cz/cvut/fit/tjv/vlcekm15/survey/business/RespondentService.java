@@ -82,7 +82,7 @@ public class RespondentService extends AbstractCrudService<Respondent, String>{
 
     public Collection<Respondent> createGeneratedGroup(int numberOfRespondents, Survey survey){
         Collection<Respondent> respondents = new HashSet<>();
-        ArrayList<AccessPair> accessPairs = generateAccessPairs(numberOfRespondents, createLoginCodeFromName(survey.getName()));
+        ArrayList<AccessPair> accessPairs = generateAccessPairs(numberOfRespondents, createLoginCodeFromName(survey.getName()), survey.getId_survey());
         for (int i = 0; i < numberOfRespondents; i++){
             Respondent respondent = new Respondent();
             respondent.setSurvey(survey);
@@ -149,9 +149,12 @@ public class RespondentService extends AbstractCrudService<Respondent, String>{
         return Optional.of(respondent);
     }
 
-    private ArrayList<AccessPair> generateAccessPairs(int num, String survey_string){
+    private ArrayList<AccessPair> generateAccessPairs(int num, String survey_string, Long survey_id){
         ArrayList<AccessPair> pairs = new ArrayList<>();
-        for (int i = 0; i < num; i++){
+
+        int respondent_count = ((RespondentRepository) repository).countAllBySurveyId(survey_id);
+
+        for (int i = respondent_count; i < num + respondent_count; i++){
             String login_code = survey_string + i;
             String password_code = generatePasswordCode(10);
             pairs.add(new AccessPair(login_code, password_code));
