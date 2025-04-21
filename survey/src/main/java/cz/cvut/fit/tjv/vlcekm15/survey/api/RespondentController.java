@@ -104,8 +104,41 @@ public class RespondentController extends AbstractCrudController<Respondent, Res
         int respondentsTotal = service.countAllBySurveyId(survey_id);
         dto.setNum_of_respondents(respondentsTotal);
 
+        // Count max x and y raw
+        float max_x_raw = 0;
+        float max_y_raw = 0;
+
+        Collection<Question> questions = survey.getQuestions();
+        for (Question question : questions) {
+            if (question.getClass().getSimpleName().equals("QuestionMultipleChoice")) {
+                QuestionMultipleChoice questionMultipleChoice = (QuestionMultipleChoice) question;
+                if (questionMultipleChoice.getAxis().equals(Axis.X)) {
+
+                    if (questionMultipleChoice.getValueMultiplier() < 0) {
+                        max_x_raw += Math.abs(questionMultipleChoice.getValueMultiplier());
+                    }
+                    else {
+                        max_x_raw += questionMultipleChoice.getValueMultiplier();
+                    }
+                } else if (questionMultipleChoice.getAxis().equals(Axis.Y)) {
+                    if (questionMultipleChoice.getValueMultiplier() < 0) {
+                        max_y_raw += Math.abs(questionMultipleChoice.getValueMultiplier());
+                    }
+                    else {
+                        max_y_raw += questionMultipleChoice.getValueMultiplier();
+                    }
+                }
+            }
+        }
+
+        dto.setMax_x_raw(max_x_raw);
+        dto.setMax_y_raw(max_y_raw);
+
         // Create point representations
         Collection<Respondent> respondents = service.readAllBySurvey(survey_id);
+        if (respondents.isEmpty()) {
+            return dto;
+        }
         for (Respondent respondent : respondents) {
             AnswerPointDto point = new AnswerPointDto();
 
