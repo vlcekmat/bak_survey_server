@@ -49,6 +49,20 @@ public class RespondentController extends AbstractCrudController<Respondent, Res
         return toDtoConverterCollection.apply(result);
     }
 
+    @PostMapping("/gender")
+    public RespondentDto setGender(
+            @RequestParam String idRespondent,
+            @RequestBody RespondentDto respondentDto
+    ) {
+        Optional<Respondent> respondent = service.readById(idRespondent);
+        if (respondent.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Respondent not found");
+        }
+        Respondent r = respondent.get();
+        r.setGender(respondentDto.getGender());
+        return toDtoConverter.apply(service.update(r));
+    }
+
     @GetMapping("/survey/{idSurvey}")
     public Collection<RespondentDto> readAllSurvey(@PathVariable("idSurvey") Long idSurvey) {
         Optional<Survey> survey = surveyService.readById(idSurvey);
