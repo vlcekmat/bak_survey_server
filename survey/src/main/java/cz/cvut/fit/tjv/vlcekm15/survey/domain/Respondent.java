@@ -7,11 +7,12 @@ import java.util.Set;
 @Entity
 public class Respondent implements DomainEntity<String>{
 
-    public Respondent(String id_respondent, String login_code, String password_code, Survey survey){
+    public Respondent(String id_respondent, String login_code, String password_code, Survey survey, String gender){
         this.login_code = login_code;
         this.password_code = password_code;
         this.id_respondent = id_respondent;
         this.survey = survey;
+        this.gender = gender;
     }
     @Id
     private String id_respondent;
@@ -25,6 +26,8 @@ public class Respondent implements DomainEntity<String>{
 
     @ManyToMany
     private final Set<Question> filled = new HashSet<>();
+
+    private String gender = "unknown";
 
     public Respondent() {
 
@@ -81,6 +84,14 @@ public class Respondent implements DomainEntity<String>{
 
     public Set<Question> getFilled(){
         return filled;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
     }
 
     public boolean equals(Object o) {

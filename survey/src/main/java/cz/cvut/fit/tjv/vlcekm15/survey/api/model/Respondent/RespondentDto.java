@@ -1,11 +1,12 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.api.model.Respondent;
 
 public class RespondentDto {
-    public RespondentDto(String id_respondent, String login_code, String password_code, Long id_survey) {
+    public RespondentDto(String id_respondent, String login_code, String password_code, Long id_survey, String gender) {
         this.id_respondent = id_respondent;
         this.login_code = login_code;
         this.password_code = password_code;
         this.id_survey = id_survey;
+        this.gender = gender;
     }
 
     private String id_respondent;
@@ -15,6 +16,8 @@ public class RespondentDto {
     private String password_code;
 
     private Long id_survey;
+
+    private String gender;
 
     public String getId_respondent() {
         return id_respondent;
@@ -54,5 +57,13 @@ public class RespondentDto {
 
     public void setId_survey(Long id_survey) {
         this.id_survey = id_survey;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
     }
 }
