@@ -182,6 +182,10 @@ public class RespondentController extends AbstractCrudController<Respondent, Res
             dto.getAnswer_points().add(point);
         }
 
+        if (dto.getAnswer_points() == null) {
+            dto.setAnswer_points(new HashSet<>());
+        }
+
         // Create average point representation
         AnswerPointDto averagePoint = new AnswerPointDto();
         for (AnswerPointDto point : dto.getAnswer_points()) {
