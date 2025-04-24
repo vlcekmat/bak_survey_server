@@ -3,9 +3,7 @@ package cz.cvut.fit.tjv.vlcekm15.survey.business;
 import cz.cvut.fit.tjv.vlcekm15.survey.dao.AdminRepository;
 import cz.cvut.fit.tjv.vlcekm15.survey.dao.CrudRepository;
 import cz.cvut.fit.tjv.vlcekm15.survey.dao.QuestionRepository;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Admin;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Question;
-import cz.cvut.fit.tjv.vlcekm15.survey.domain.Survey;
+import cz.cvut.fit.tjv.vlcekm15.survey.domain.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -14,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Collection;
+import java.util.LinkedList;
 import java.util.Optional;
 
 @Service
@@ -90,5 +89,42 @@ public class QuestionService extends AbstractCrudService<Question, Long>{
 
     public Collection<Question> getQuestionsBySurveyId(Long survey_id){
         return ((QuestionRepository)repository).findAllBySurvey(survey_id);
+    }
+
+    public Question duplicateQuestion(Question question, Survey surveyToAssign) {
+        if (question.getQuestionType().equals("MultipleChoice")) {
+            QuestionMultipleChoice duplicatedQuestion;
+            duplicatedQuestion = new QuestionMultipleChoice();
+            duplicatedQuestion.setAxis(
+                    ((QuestionMultipleChoice)question).getAxis()
+            );
+            duplicatedQuestion.setValueMultiplier(
+                    ((QuestionMultipleChoice)question).getValueMultiplier()
+            );
+
+            Collection<Float> duplicatedChoices = new LinkedList<>(((QuestionMultipleChoice) question).getChoices());
+
+            duplicatedQuestion.setChoices(
+                   duplicatedChoices
+            );
+
+            duplicatedQuestion.setText(question.getText());
+            duplicatedQuestion.setRequired(question.isRequired());
+            duplicatedQuestion.setSurvey(surveyToAssign);
+            duplicatedQuestion.setQuestionOrder(question.getQuestionOrder());
+
+            return create(duplicatedQuestion);
+        }
+        else if (question.getQuestionType().equals("OpenText")) {
+            QuestionOpenText duplicatedQuestion = new QuestionOpenText();
+            duplicatedQuestion.setText(question.getText());
+            duplicatedQuestion.setRequired(question.isRequired());
+            duplicatedQuestion.setSurvey(question.getSurvey());
+            duplicatedQuestion.setQuestionOrder(question.getQuestionOrder());
+            return create(duplicatedQuestion);
+        }
+        else {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid question type");
+        }
     }
 }

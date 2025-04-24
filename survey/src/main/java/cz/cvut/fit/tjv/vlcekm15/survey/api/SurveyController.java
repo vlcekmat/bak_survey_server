@@ -43,4 +43,11 @@ public class SurveyController extends AbstractCrudController<Survey, SurveyDto, 
 
         return false;
     }
+
+    @PostMapping("{id}/duplicate")
+    public SurveyDto duplicate (@PathVariable Long id) {
+        Survey survey = service.readById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Survey not found"));
+        Survey duplicatedSurvey = ((SurveyService)service).duplicateSurvey(survey);
+        return toDtoConverter.apply(duplicatedSurvey);
+    }
 }
