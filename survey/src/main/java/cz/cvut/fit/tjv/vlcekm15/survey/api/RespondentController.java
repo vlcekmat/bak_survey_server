@@ -106,9 +106,9 @@ public class RespondentController extends AbstractCrudController<Respondent, Res
         Survey survey = surveyOptional.get();
 
         // Check if the survey is closed
-        if (!survey.isClosed()) {
+        /*if (!survey.isClosed()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "This survey is currently opened and cannot be evaluated");
-        }
+        }*/
 
         // Count respondents filled
         int respondentsFilled = service.countUniqueRespondentsFilledSurvey(survey_id);
@@ -187,8 +187,16 @@ public class RespondentController extends AbstractCrudController<Respondent, Res
             point.setX(xAccumulator);
             point.setY(yAccumulator);
 
-            // TODO: decide color based on gender
-            point.setColor("red");
+            switch (respondent.getGender()){
+                case "male":
+                    point.setColor("blue");
+                    break;
+                case "female":
+                    point.setColor("red");
+                    break;
+                default:
+                    break;
+            }
 
             if (dto.getAnswer_points() == null) {
                 dto.setAnswer_points(new HashSet<>());

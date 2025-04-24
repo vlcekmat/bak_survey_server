@@ -128,4 +128,16 @@ public class AnswerController extends AbstractCrudController<Answer, AnswerDto, 
         return answerDtos;
     }
 
+    @GetMapping("/question/{idQuestion}")
+    public Collection<AnswerDto> readAllQuestion(
+            @PathVariable("idQuestion") Optional<Long> idQuestion
+    ) {
+        if (idQuestion.isPresent()){
+            return toDtoConverterCollection.apply(((AnswerService)service).getAnswersByQuestionId(idQuestion.get()));
+        }
+        else {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid request");
+        }
+    }
+
 }

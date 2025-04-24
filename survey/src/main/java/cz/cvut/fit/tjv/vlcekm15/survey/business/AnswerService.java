@@ -27,4 +27,8 @@ public class AnswerService extends AbstractCrudService<Answer, Long>{
         return ((AnswerRepository)repository).findAllByRespondent(respondent_id);
     }
 
+    public Collection<Answer> getAnswersByQuestionId(Long question_id){
+        return ((AnswerRepository)repository).findAllByQuestion(question_id);
+    }
+
 }
