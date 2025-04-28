@@ -9,6 +9,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.security.config.annotation.web.configurers.oauth2.server.resource.OAuth2ResourceServerConfigurer;
 
 import java.util.List;
 
@@ -17,25 +18,24 @@ import java.util.List;
 public class SecurityConfiguration {
     @Bean
     public SecurityFilterChain secConfig(HttpSecurity security) throws Exception {
-
-        security.cors().and().csrf().disable();
-
-        security.authorizeRequests()
-                .antMatchers("/admin/**")
-                .authenticated()
+        security
+                .cors()
                 .and()
-                .oauth2ResourceServer().jwt();
+                .csrf().disable() // Disable CSRF protection for simplicity
+                .authorizeRequests()
+                .antMatchers(HttpMethod.GET, "/swagger-ui/**").permitAll() // Allow documentation
+                .antMatchers(HttpMethod.GET, "/v3/**").permitAll() // Allow documentation
+                .antMatchers(HttpMethod.GET, "/respondent/survey/**").permitAll() // Allow GET requests to /survey/** without authentication
+                .antMatchers(HttpMethod.POST, "/respondent/gender").permitAll()
+                .antMatchers(HttpMethod.GET, "/respondent/*/finishedSurvey").permitAll()
+                .antMatchers(HttpMethod.GET, "/question/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/survey/**").permitAll() // Allow GET requests to /survey/** without authentication
+                .antMatchers(HttpMethod.POST, "/answer/**").permitAll() // Allow POST requests to /answer/** without authentication
+                .antMatchers(HttpMethod.POST, "/survey/*/access/validate").permitAll() // Allow POST requests to /survey/*/access/validate without authentication
+                .antMatchers(HttpMethod.OPTIONS, "/**").permitAll() // Allow CORS preflight requests
+                .anyRequest().authenticated(); // All other requests require authentication
 
-        // TODO: Uncomment this code to secure the POST method for the /question endpoint
-        security.authorizeRequests()
-                .antMatchers(HttpMethod.POST, "/question/**")
-                .permitAll()
-                /*.authenticated()
-                .and()
-                .oauth2ResourceServer().jwt()*/;
-                security.authorizeRequests().antMatchers(HttpMethod.PUT, "/question/**").permitAll();
-        security.authorizeRequests().antMatchers(HttpMethod.DELETE, "/question/**").permitAll();
-
+        security.oauth2ResourceServer(OAuth2ResourceServerConfigurer::jwt);
         return security.build();
     }
 
