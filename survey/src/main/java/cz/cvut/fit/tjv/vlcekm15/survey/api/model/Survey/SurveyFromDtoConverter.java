@@ -17,7 +17,7 @@ public class SurveyFromDtoConverter implements Function<SurveyDto, Survey> {
 
     @Override
     public Survey apply(SurveyDto surveyDto) {
-        Survey newSurvey = new Survey(surveyDto.getId_survey(), surveyDto.getName(), surveyDto.getIntroText());
+        Survey newSurvey = new Survey(surveyDto.getId_survey(), surveyDto.getName(), surveyDto.getIntroText(), surveyDto.getxAxisLabel(), surveyDto.getyAxisLabel());
         newSurvey.setClosed(surveyDto.getClosed());
 
         if (surveyDto.getQuestions() == null)

@@ -4,12 +4,14 @@ import java.util.List;
 import java.util.Set;
 
 public class SurveyDto {
-    public SurveyDto(Long id_survey, String name, Boolean closed, List<Long> questions, String introText) {
+    public SurveyDto(Long id_survey, String name, Boolean closed, List<Long> questions, String introText, String xAxisLabel, String yAxisLabel) {
         this.id_survey = id_survey;
         this.name = name;
         this.closed = closed;
         this.questions = questions;
         this.introText = introText;
+        this.xAxisLabel = xAxisLabel;
+        this.yAxisLabel = yAxisLabel;
     }
 
     private Long id_survey;
@@ -17,6 +19,8 @@ public class SurveyDto {
     private Boolean closed;
     private List<Long> questions;
     private String introText;
+    private String xAxisLabel;
+    private String yAxisLabel;
 
     public Long getId_survey() {
         return id_survey;
@@ -56,5 +60,21 @@ public class SurveyDto {
 
     public void setIntroText(String introText) {
         this.introText = introText;
+    }
+
+    public String getxAxisLabel() {
+        return xAxisLabel;
+    }
+
+    public void setxAxisLabel(String xAxisLabel) {
+        this.xAxisLabel = xAxisLabel;
+    }
+
+    public String getyAxisLabel() {
+        return yAxisLabel;
+    }
+
+    public void setyAxisLabel(String yAxisLabel) {
+        this.yAxisLabel = yAxisLabel;
     }
 }

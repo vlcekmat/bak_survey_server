@@ -7,10 +7,12 @@ import java.util.Set;
 @Entity
 public class Survey implements DomainEntity<Long> {
 
-    public Survey(Long id_survey, String name, String introText) {
+    public Survey(Long id_survey, String name, String introText, String xAxisLabel, String yAxisLabel) {
         this.id_survey = id_survey;
         this.name = name;
         this.IntroText = introText;
+        this.xAxisLabel = xAxisLabel;
+        this.yAxisLabel = yAxisLabel;
     }
 
     @Id
@@ -23,6 +25,10 @@ public class Survey implements DomainEntity<Long> {
 
     @Column(nullable = true)
     private String IntroText;
+
+    private String xAxisLabel = "Osa X";
+
+    private String yAxisLabel = "Osa Y";
 
     // TODO: Make it a list, we need to know the order of questions
     @OneToMany(mappedBy = "survey")
@@ -82,6 +88,22 @@ public class Survey implements DomainEntity<Long> {
 
     public void addQuestion(Question question){
         questions.add(question);
+    }
+
+    public String getxAxisLabel() {
+        return xAxisLabel;
+    }
+
+    public void setxAxisLabel(String xAxisLabel) {
+        this.xAxisLabel = xAxisLabel;
+    }
+
+    public String getyAxisLabel() {
+        return yAxisLabel;
+    }
+
+    public void setyAxisLabel(String yAxisLabel) {
+        this.yAxisLabel = yAxisLabel;
     }
 
     @Override
