@@ -37,6 +37,8 @@ public class SurveyService extends AbstractCrudService<Survey, Long>{
         duplicatedSurvey.setName(survey.getName());
         duplicatedSurvey.setClosed(survey.isClosed());
         duplicatedSurvey.setIntroText(survey.getIntroText());
+        duplicatedSurvey.setxAxisLabel(survey.getxAxisLabel());
+        duplicatedSurvey.setyAxisLabel(survey.getyAxisLabel());
 
         duplicatedSurvey = create(duplicatedSurvey);
 
