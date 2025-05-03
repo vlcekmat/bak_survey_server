@@ -36,6 +36,8 @@ public abstract class AbstractCrudController<E extends DomainEntity<ID>, D, ID>{
 
     @GetMapping
     public Collection<D> readAll() {
+        System.out.println("READ ALL REACHED");
+
         Collection<D> returningItems = toDtoConverterCollection.apply(service.readAll());
         return returningItems;
     }

@@ -12,3 +12,37 @@ services:
       - '5432:5432'
     volumes:
       - ./.docker/postgres:/var/lib/postgresql/data
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.2.2
+    restart: always
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/tjv_db
+      KC_DB_USERNAME: tjv
+      KC_DB_PASSWORD: tjv
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - '8080:8080'
+    command: start-dev
+
+  survey-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - postgres
+      - keycloak
+    environment:
+      spring.datasource.url: jdbc:postgresql://postgres:5432/tjv_db
+      spring.datasource.username: tjv
+      spring.datasource.password: tjv
+      frontend.origin: http://localhost:5174
+      spring.security.oauth2.resourceserver.jwt.issuer-uri: http://10.0.0.58:8080/realms/CompassApp
+      spring.data.rest.basePath: /api
+      spring.jpa.hibernate.ddl-auto: update
+      spring.datasource.driverClassName: org.postgresql.Driver
+      server.port: 8082
+    ports:
+      - '8082:8082'
