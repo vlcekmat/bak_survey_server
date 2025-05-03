@@ -50,9 +50,4 @@ public class SurveyController extends AbstractCrudController<Survey, SurveyDto, 
         Survey duplicatedSurvey = ((SurveyService)service).duplicateSurvey(survey);
         return toDtoConverter.apply(duplicatedSurvey);
     }
-
-    @GetMapping("/TEST")
-    public void debugTest() {
-        System.out.println("TEST");
-    }
 }
