@@ -19,6 +19,7 @@ public abstract class Question implements DomainEntity<Long>{
     @GeneratedValue
     private Long id_question;
 
+    @Column(nullable = false, length = 3000)
     private String text;
 
     private boolean required;

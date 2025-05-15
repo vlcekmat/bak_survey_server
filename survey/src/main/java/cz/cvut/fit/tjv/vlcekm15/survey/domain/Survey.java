@@ -23,7 +23,7 @@ public class Survey implements DomainEntity<Long> {
 
     private Boolean closed = true;
 
-    @Column(nullable = true)
+    @Column(nullable = true, length = 3000)
     private String IntroText;
 
     private String xAxisLabel = "Osa X";

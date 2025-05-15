@@ -23,10 +23,19 @@ services:
       KC_DB_PASSWORD: tjv
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_CACHE: local
+      KC_TLS_HOSTNAME_VERIFIER: ANY
+      JAVA_OPTS: "-Djavax.net.debug=ssl:handshake:verbose:keymanager:trustmanager -Djava.security.debug=access:stack"
     ports:
+      - '8443:8443'
       - '8080:8080'
+    volumes:
+      - ./.docker/api:/certs/api
+      - ./keycloak/truststores:/conf/truststores
+      - ~/.local/share/mkcert/rootCA.pem:/etc/x509/ca/rootCA.pem:ro
+      - ./keycloak-init.sh:/opt/keycloak-init/keycloak-init.sh:ro
+    #command: start --https-certificate-file=/certs/api/server-cert.pem --https-certificate-key-file=/certs/api/server-key.pem --hostname localhost --https-port=8443 --http-enabled true --truststore-paths=/conf/truststores/rootCA.pem,/conf/truststores/server-cert.pem
     command: start-dev
-
   survey-app:
     build:
       context: .
@@ -38,11 +47,20 @@ services:
       spring.datasource.url: jdbc:postgresql://postgres:5432/tjv_db
       spring.datasource.username: tjv
       spring.datasource.password: tjv
-      frontend.origin: http://localhost:5174
-      spring.security.oauth2.resourceserver.jwt.issuer-uri: http://10.0.0.58:8080/realms/CompassApp
+      frontend.origin: https://10.224.18.216:3000
+      spring.security.oauth2.resourceserver.jwt.issuer-uri: https://10.224.18.216:8443/realms/CompassApp
       spring.data.rest.basePath: /api
       spring.jpa.hibernate.ddl-auto: update
       spring.datasource.driverClassName: org.postgresql.Driver
       server.port: 8082
+      server.ssl.certificate: /certs/api/server-cert.pem
+      server.ssl.certificate-private-key: /certs/api/server-key.pem
+      server.ssl.bundle.pem.survey-app.truststore.certificate: /certs/api/server-cert.pem
+    volumes:
+      - ./.docker/api:/certs/api
+      - ./.docker/api/survey-app-truststore.jks:/certs/api/survey-app-truststore.jks
     ports:
       - '8082:8082'
+
+# TRY HTTP CONNECTION TO KEYCLOAK
+# Bearer error="invalid_token", error_description="An error occurred while attempting to decode the Jwt: The iss claim is not valid", error_uri="https://tools.ietf.org/html/rfc6750#section-3.1"
