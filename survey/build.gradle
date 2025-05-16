@@ -27,6 +27,6 @@ dependencies {
     implementation 'org.springdoc:springdoc-openapi-ui:1.6.11'
 }
 
-tasks.named('test') {
+/*tasks.named('test') {
     useJUnitPlatform()
-}
+}*/

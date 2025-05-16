@@ -1,32 +1,44 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.domain;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
+import javax.persistence.*;
 import java.util.Objects;
 
 @Entity
-public class Question implements DomainEntity<Long>{
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+public abstract class Question implements DomainEntity<Long>{
 
-    public Question (Long id_question, String text, int value_multiplier, boolean required){
+    public Question (Long id_question, String text, boolean required, Survey survey, int questionOrder) {
         this.id_question = id_question;
         this.text = Objects.requireNonNull(text);
-        this.value_multiplier = value_multiplier;
         this.required = required;
+        this.survey = survey;
+        this.questionOrder = questionOrder;
     }
 
     @Id
     @GeneratedValue
     private Long id_question;
 
+    @Column(nullable = false, length = 3000)
     private String text;
-
-    private int value_multiplier;
 
     private boolean required;
 
+    private int questionOrder;
+
+    @ManyToOne(fetch= FetchType.LAZY)
+    private Survey survey;
+
     public Question() {
 
+    }
+
+    public Survey getSurvey() {
+        return survey;
+    }
+
+    public void setSurvey(Survey survey) {
+        this.survey = survey;
     }
 
     public Long getId_question() {
@@ -45,20 +57,20 @@ public class Question implements DomainEntity<Long>{
         this.text = text;
     }
 
-    public int getValue_multiplier() {
-        return value_multiplier;
-    }
-
-    public void setValue_multiplier(int value_multiplier) {
-        this.value_multiplier = value_multiplier;
-    }
-
     public boolean isRequired() {
         return required;
     }
 
     public void setRequired(boolean required) {
         this.required = required;
+    }
+
+    public int getQuestionOrder() {
+        return questionOrder;
+    }
+
+    public void setQuestionOrder(int questionOrder) {
+        this.questionOrder = questionOrder;
     }
 
     public Long getId() {
@@ -69,7 +81,6 @@ public class Question implements DomainEntity<Long>{
     public void setId(Long newId) {
         setId_question(newId);
     }
-
 
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -83,4 +94,9 @@ public class Question implements DomainEntity<Long>{
     public int hashCode() {
         return getId_question().hashCode();
     }
+
+    public String getQuestionType() {
+        return "Question";
+    }
+
 }

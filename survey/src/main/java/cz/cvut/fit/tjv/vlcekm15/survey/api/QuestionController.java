@@ -1,20 +1,40 @@
 package cz.cvut.fit.tjv.vlcekm15.survey.api;
 
-import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Question.QuestionCollectionIdentity;
-import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Question.QuestionIdentity;
+import cz.cvut.fit.tjv.vlcekm15.survey.api.model.Question.*;
 import cz.cvut.fit.tjv.vlcekm15.survey.business.QuestionService;
+import cz.cvut.fit.tjv.vlcekm15.survey.business.SurveyService;
 import cz.cvut.fit.tjv.vlcekm15.survey.domain.Question;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.Collection;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/question")
-public class QuestionController extends AbstractCrudController<Question, Question, Long>{
-    public QuestionController(QuestionService service) {
+public class QuestionController extends AbstractCrudController<Question, QuestionDto, Long>{
+    private final SurveyService surveyService;
+    public QuestionController(QuestionService service, SurveyService surveyService) {
         super(service);
-        fromDtoConverter = new QuestionIdentity();
-        toDtoConverter = new QuestionIdentity();
-        toDtoConverterCollection = new QuestionCollectionIdentity();
-        fromDtoConverterCollection = new QuestionCollectionIdentity();
+
+        this.surveyService = surveyService;
+
+        fromDtoConverter = new QuestionFromDtoConverter(this.surveyService);
+        toDtoConverter = new QuestionToDtoConverter();
+        toDtoConverterCollection = new QuestionToDtoConverterCollection();
+        fromDtoConverterCollection = new QuestionFromDtoConverterCollection(this.surveyService);
+    }
+
+    @GetMapping("/survey/{idSurvey}")
+    public Collection<QuestionDto> readAllSurvey(
+            @PathVariable("idSurvey") Optional<Long> idSurvey
+    ) {
+        if (idSurvey.isPresent()){
+            return toDtoConverterCollection.apply(((QuestionService)service).getQuestionsBySurveyId(idSurvey.get()));
+        }
+        else {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid request");
+        }
     }
 }
